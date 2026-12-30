@@ -1,1 +1,0 @@
-فایل index.html را روی یک سرویس HTTPS مثل GitHub Pages یا Netlify قرار بده، سپس لینک را با Safari آیفون باز کن و Share > Add to Home Screen را بزن. اطلاعات روی همان آیفون در LocalStorage ذخیره می‌شود.
