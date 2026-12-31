@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a0f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="۹۰ روز من">
+<link rel="manifest" href="manifest.json"><title>۹۰ روز من</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080a0f;color:#f5f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:560px;margin:auto;padding:20px 15px 44px}.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h1{font-size:24px;margin:0 0 5px}.date,.muted,.row{color:#8e96a5;font-size:12px}.score{font-size:28px;font-weight:900;color:#67f59a}.score small{font-size:11px;color:#8e96a5;font-weight:600}
+.bar{height:9px;background:#1a1e27;border-radius:20px;overflow:hidden;margin:12px 0 8px}.fill{height:100%;background:#67f59a;transition:.25s}
+.dayline{display:flex;justify-content:space-between;color:#9da5b3;font-size:12px;margin-bottom:16px}
+.card{background:linear-gradient(145deg,#141821,#0f1219);border:1px solid #222734;border-radius:18px;padding:14px;margin:10px 0}
+.card h2{font-size:15px;margin:0 0 8px}.task{display:flex;gap:9px;align-items:center;padding:9px 2px;cursor:pointer}.task input{display:none}.check{width:21px;height:21px;border:1.5px solid #596170;border-radius:50%;display:grid;place-items:center}.check:after{content:"✓";opacity:0}.task.done{color:#78808f;text-decoration:line-through}.task.done .check{background:#67f59a;border-color:#67f59a;color:#07110a}.task.done .check:after{opacity:1}
+.deep{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}.timer{font-size:29px;font-weight:800}.btn{border:0;border-radius:12px;padding:10px 13px;font-weight:800;cursor:pointer}.primary{background:#67f59a;color:#07110a}.secondary{background:#222733;color:white}.danger{background:#3a2024;color:#ffb5bd}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1;min-width:120px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0b0e14;border-radius:13px;padding:11px;text-align:center}.stat b{display:block;font-size:20px}.stat span{font-size:10px;color:#8e96a5}
+canvas{width:100%;height:190px;background:#0b0e14;border-radius:14px;display:block}.result{border-color:#31583f}.big{font-size:34px;font-weight:900}.foot{text-align:center;color:#707887;font-size:11px;margin-top:18px}
+</style>
+</head>
+<body><main class="app">
+<div class="top"><div><h1>روز فوق‌العاده‌ای بساز ✨</h1><div id="date" class="date"></div></div><div class="score"><span id="score">۰</span><small>/۱۰۰</small></div></div>
+<div class="bar"><div id="fill" class="fill" style="width:0%"></div></div>
+<div class="dayline"><span>روز <b id="day">۱</b> از ۹۰</span><span id="streak">🔥 ۰ روز پشت‌سرهم</span></div>
+
+<section class="card"><h2>☀️ شروع روز</h2>
+<label class="task"><input data-id="wake" type="checkbox"><span class="check"></span>بیداری ۷:۰۰</label>
+<label class="task"><input data-id="cat" type="checkbox"><span class="check"></span>🐈 تمیز کردن خاک گربه</label>
+<label class="task"><input data-id="home" type="checkbox"><span class="check"></span>🧹 مرتب کردن خانه</label>
+<label class="task"><input data-id="skin" type="checkbox"><span class="check"></span>🧴 روتین پوستی</label></section>
+
+<section class="card"><h2>🔥 کار و درآمد</h2>
+<label class="task"><input data-id="website" type="checkbox"><span class="check"></span>🌐 طراحی سایت</label>
+<label class="task"><input data-id="hair" type="checkbox"><span class="check"></span>✂️ کوتاهی مو</label>
+<label class="task"><input data-id="clients" type="checkbox"><span class="check"></span>📞 تماس با مشتری‌ها</label>
+<div class="deep"><div><div class="row">کار عمیق</div><div id="timer" class="timer">۰۰:۰۰:۰۰</div></div><div><button id="start" class="btn primary">شروع</button> <button id="reset" class="btn secondary">ریست</button></div></div>
+<div class="row">هدف روزانه: ۶ ساعت • سهم کار عمیق در امتیاز: تا ۳۰ امتیاز</div></section>
+
+<section class="card"><h2>📚 یادگیری</h2>
+<label class="task"><input data-id="sales" type="checkbox"><span class="check"></span>💰 دوره فروش</label>
+<label class="task"><input data-id="photo" type="checkbox"><span class="check"></span>📸 دوره عکاسی</label>
+<label class="task"><input data-id="language" type="checkbox"><span class="check"></span>🇬🇧 خواندن زبان</label></section>
+
+<section class="card"><h2>💧 سلامت</h2>
+<label class="task"><input data-id="water" type="checkbox"><span class="check"></span>💧 نوشیدن آب</label>
+<label class="task"><input data-id="meds" type="checkbox"><span class="check"></span>💊 خوردن داروها</label></section>
+
+<section class="card"><h2>📊 وضعیت ۹۰ روز</h2><div class="stats">
+<div class="stat"><b id="avg">۰</b><span>میانگین امتیاز</span></div><div class="stat"><b id="perfect">۰</b><span>روز کامل</span></div><div class="stat"><b id="done">۰</b><span>روز ثبت‌شده</span></div>
+</div><p class="row">نمودار امتیاز روزهای ثبت‌شده</p><canvas id="chart" width="520" height="190"></canvas></section>
+
+<section class="card result"><h2>🏁 نتیجه چالش</h2><div class="big" id="final">۰ / ۱۰۰</div><p class="row" id="finalText">بعد از روز ۹۰، نتیجه نهایی اینجا نمایش داده می‌شود.</p></section>
+
+<section class="card"><div class="actions"><button id="finish" class="btn secondary">ثبت امروز</button><button id="resetChallenge" class="btn danger">شروع دوباره از روز ۱</button></div></section>
+<div class="foot">اطلاعات روی همین دستگاه ذخیره می‌شود. قبل از پاک کردن داده‌های مرورگر، از اطلاعاتت نسخه پشتیبان بگیر.</div>
+</main>
+<script>
+const KEY="n90_v2", ids=["wake","cat","home","skin","website","hair","clients","sales","photo","language","water","meds"];
+const today=()=>new Date().toISOString().slice(0,10), fa=n=>Number(n).toLocaleString("fa-IR");
+const blank=()=>({start:today(),currentDate:today(),days:{},today:{tasks:{},seconds:0}});
+let s=JSON.parse(localStorage.getItem(KEY)||"null"); if(!s){s=blank();localStorage.setItem(KEY,JSON.stringify(s));}
+function daysSince(){return Math.max(0,Math.floor((new Date(today())-new Date(s.start))/86400000));}
+function currentDay(){return Math.min(90,daysSince()+1)}
+function scoreOf(d){let task=ids.filter(x=>d.tasks&&d.tasks[x]).length/ids.length*70;let deep=Math.min(1,(d.seconds||0)/21600)*30;return Math.round(task+deep)}
+function fmt(x){return [Math.floor(x/3600),Math.floor(x%3600/60),x%60].map(v=>String(v).padStart(2,"0")).join(":")}
+function save(){localStorage.setItem(KEY,JSON.stringify(s))}
+function archiveIfNeeded(){
+ let t=today(); if(s.currentDate===t)return;
+ if(s.today) s.days[s.currentDate]={...s.today,score:scoreOf(s.today)};
+ s.today={tasks:{},seconds:0};s.currentDate=t;save();
+}
+function render(){
+ archiveIfNeeded(); let d=s.today,p=scoreOf(d);
+ document.querySelectorAll("input[data-id]").forEach(x=>{x.checked=!!d.tasks[x.dataset.id];x.closest(".task").classList.toggle("done",x.checked)});
+ score.textContent=fa(p);fill.style.width=p+"%";timer.textContent=fmt(d.seconds);
+ day.textContent=fa(currentDay());
+ date.textContent=new Intl.DateTimeFormat("fa-IR",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
+ let arr=Object.values(s.days).map(x=>x.score).filter(Number.isFinite); arr.push(p);
+ let avgv=arr.length?Math.round(arr.reduce((a,b)=>a+b,0)/arr.length):0;
+ avg.textContent=fa(avgv);perfect.textContent=fa(arr.filter(x=>x===100).length);done.textContent=fa(arr.length);
+ let streak=0; for(let i=arr.length-1;i>=0&&arr[i]>=70;i--)streak++; document.getElementById("streak").textContent="🔥 "+fa(streak)+" روز پشت‌سرهم";
+ let finalScore=currentDay()>=90?avgv:0; final.textContent=finalScore?fa(finalScore)+" / ۱۰۰":"۰ / ۱۰۰";
+ finalText.textContent=finalScore?"چالش ۹۰ روزه کامل شد. این امتیاز نهایی میانگین امتیاز ۹۰ روز توست.":"بعد از روز ۹۰، نتیجه نهایی اینجا نمایش داده می‌شود.";
+ draw(arr);
+}
+function draw(arr){
+ const c=document.getElementById("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle="#252a35";ctx.lineWidth=1;for(let i=0;i<5;i++){let y=15+i*(h-35)/4;ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(w-10,y);ctx.stroke()}
+ ctx.fillStyle="#8e96a5";ctx.font="11px sans-serif";ctx.fillText("۱۰۰",4,18);ctx.fillText("۵۰",12,h/2+4);ctx.fillText("۰",20,h-18);
+ if(!arr.length)return;ctx.strokeStyle="#67f59a";ctx.lineWidth=2;ctx.beginPath();
+ arr.forEach((v,i)=>{let x=35+(w-50)*(arr.length===1?0.5:i/(arr.length-1)),y=15+(h-35)*(1-v/100);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+}
+document.querySelectorAll("input[data-id]").forEach(x=>x.onchange=()=>{s.today.tasks[x.dataset.id]=x.checked;save();render()});
+let run=false,t;
+start.onclick=()=>{run=!run;start.textContent=run?"توقف":"شروع";if(run)t=setInterval(()=>{if(s.today.seconds<21600)s.today.seconds++;save();render()},1000);else clearInterval(t)};
+reset.onclick=()=>{run=false;clearInterval(t);s.today.seconds=0;save();render();start.textContent="شروع"};
+finish.onclick=()=>{s.days[today()]={...s.today,score:scoreOf(s.today)};save();render();alert("امتیاز امروز ثبت شد: "+scoreOf(s.today)+" از ۱۰۰")};
+resetChallenge.onclick=()=>{if(confirm("همه اطلاعات این چالش پاک شود و از روز ۱ شروع کنیم؟")){s=blank();save();render()}};
+render();
+</script></body></html>
